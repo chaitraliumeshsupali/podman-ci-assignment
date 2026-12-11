@@ -3,24 +3,23 @@ on:
   push:
     branches:
       - main
-
 jobs:
   build:
-  runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-  steps:
-    - name: Checkout source code
-      uses: actions/checkout@v4
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-    - name: Install Podman
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y podman
-    - name: Check Podman version
-      run: podman --version
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+      - name: Check Podman version
+        run: podman --version
 
-    - name: Build container image
-      run: podman build -t podman-ci-assignment:latest .
+      - name: Build container image
+        run: podman build -t podman-ci-assignment:latest .
 
-    - name: Display available images
-      run: podman images
+      - name: Display available images
+        run: podman images
